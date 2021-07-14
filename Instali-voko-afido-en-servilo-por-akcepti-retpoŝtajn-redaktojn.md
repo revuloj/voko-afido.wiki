@@ -104,3 +104,37 @@ $ service postfix restart
 $ systemctl daemon-reload
 ```
 
+## Krei uzanton `revo` kaj agordi `fetchmail`
+
+Ni unue kreals uzanton `revo`:
+
+```
+$ mkdir /home/revo
+$ useradd -d /home/revo -s /bin/bash -c"Reta Vortaro" revo
+$ usermod -a -G mail revo
+$ passwd revo
+```
+
+Krome ni bezonas permesi al ĝi poste forsendi la poŝtsakon per `sendmail -q`:
+
+```
+$ vim /etc/sudoers
+  Cmnd_Alias SMQ = /usr/sbin/sendmail -q
+  revo ALL= NOPASSWD: SMQ
+```
+
+Por bona sekureco, ni rekomendas, ke vi instalu SSH-atestilon por la uzanto `revo` (bv. trovu instrukciojn ie en la reto) kaj se tio funkcias malŝaltu alireblecon al via servilo per pasvorto kaj per konto de administranto.
+
+Nepre testu la alireblecon al la servilo per uzanto `revo` kaj la atestilo (do saluto sen pasvorto) antaŭ la sekva adapto de `sshd`, ĉar aliokaze se vi estas malfeliĉa vi poste ne plu povos ensaluti vian servilon per `ssh` kaj bezonos rekrei la administran konton kun nova pasvorto (aŭ reinstali ĉion...).
+
+```
+$ vim /etc/ssh/sshd_config
+  ChallengeResponseAuthentication no
+  PasswordAuthentication no
+  PermitRootLogin no
+  UsePAM no
+
+$ systemctl reload sshd
+```
+
+
