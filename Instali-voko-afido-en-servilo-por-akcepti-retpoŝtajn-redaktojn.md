@@ -104,7 +104,7 @@ $ service postfix restart
 $ systemctl daemon-reload
 ```
 
-## Krei uzanton `revo` kaj agordi `fetchmail`
+## Krei uzanton `revo` kaj sekurigi aliron al la servilo
 
 Ni unue kreals uzanton `revo`:
 
@@ -136,5 +136,39 @@ $ vim /etc/ssh/sshd_config
 
 $ systemctl reload sshd
 ```
+
+Krome (kun sama risko de elŝlosado) ni rekomendas instali kaj agordi fajromuron `ufw` por permesi aliri la servilon tra la reto ekskluzive per `ssh`:
+
+```
+$ apt install ufw
+$ ufw allow ssh
+$ ufw enable
+$ ufw logging low
+$ ufw status verbose
+```
+
+## Agordi `fetchmail`
+
+Ni nun povas meti agordon por `fetchmail`en la dosierujon de `revo`:
+
+```
+$ su revo
+revo> cd ~
+revo> mkdir etc
+revo> vim etc/fetchmailrc
+  poll pop3.RICEVOSERVILO.COM proto pop3 user "UZANTO" password "PASVORTO" sslproto TLS1+ sslcertck sslcertpath /etc/ssl/cert
+
+revo> chmod 400 etc/fetchmailrc
+revo> vim .bashrc
+ # FETCHMAIL-agordo
+ export FETCHMAILHOME=$HOME/etc
+revo> source .bashrc
+```
+
+Bone, nun estus tempo por elprovi la poŝtoficejon, t.e. sendi retpoŝton al la riceva fako, preni ĝin per `fetchmail -k` (sen la `-k` ĝi tuj forigas la legitajn leterojn). Se `fetchmail` ne kapablas meti la legitan leteron en la lokan poŝtfakon verŝajne io mankas en la agordo de `postfix`. Krome provu sendi retleteron eksteren, ekz. per la komandlinia poŝtilo `mail`.
+
+Ni ne detalas tion, vi facile trovos helpon en la reto...
+
+
 
 
