@@ -1,4 +1,4 @@
-Tiu priskribo estas por REvo-administrantoj!
+Tiu priskribo estas por Revo-administrantoj!
 
 Por akcepti redaktojn per submetoj tra la datumbazo aŭ gists.github.com ne necesas aparta servilo. Tion faras Github-ago en la arĥivo revo-fonto per la Docker-procezujo voko-afido.
 
@@ -6,7 +6,7 @@ Tamen plu estas akceptataj redaktoj ankaŭ retpoŝte laŭ la malnova vojo funkci
 
 La malsupraj priskriboj estas por la Linuks-distribuo Ubunto 18.04, sed kun ioma adapto estus aplikeblaj ankaŭ por aliaj linuksaj aŭ uniksaj sistemoj.
 
-Komandoj post `$` estu faritaj kiel administranto (root) aŭ per la komando `sudo`. Komandoj post `revo>` estu farataj kiel uzanto `revo`.
+Komandoj post `$` estu faritaj kiel administranto (root) aŭ per la komando `sudo`. Komandoj post `revo>` estu farataj kiel uzanto `revo`. Linioj post komando `vim` kun spaceto antaŭe donas la enhavon de la redaktata dosiero - ĝi kutime aperu sen komenca spaceto en tiu dosiero. La spaceto servas nur por distingi ĝin de la komandoj.
 
 # Ekipi la poŝtoficeon
 
@@ -106,7 +106,7 @@ $ systemctl daemon-reload
 
 ## Krei uzanton `revo` kaj sekurigi aliron al la servilo
 
-Ni unue kreals uzanton `revo`:
+Ni unue kreas uzanton `revo`:
 
 ```
 $ mkdir /home/revo
