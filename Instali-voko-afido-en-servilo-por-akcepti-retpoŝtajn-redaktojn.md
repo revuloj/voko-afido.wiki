@@ -12,7 +12,7 @@ Komandoj post `$` estu faritaj kiel administranto (root) aŭ per la komando `sud
 
 Ni antaŭ ĉio bezonas la eblecon akcepti poŝton (per `fetchamil`), meti ĝin en la lokan poŝtfakon kaj forsendi respondojn (per `postfix`). Instalado de poŝtoservo estas iom malsimpla afero, sed jen ni kondukas tra la unuopaj paŝoj.
 
-1. Instali la bezonatajn programojn
+## Instali la bezonatajn programojn
 
 ```
 $ apt install fetchmail postfix mailutils sasl2-bin libsasl2-2 libsasl2-modules cyrus-common
@@ -20,7 +20,7 @@ $ apt install fetchmail postfix mailutils sasl2-bin libsasl2-2 libsasl2-modules 
 
 Mi ne certas ĉu vi vere bezonas cyrus-common, sed por esti certa mi mencias ĝin.
 
-1. Instali atestilojn
+## Instali atestilojn
 
 Por identiĝi kaj ĉifri la trafikon la poŝtserviloj uzas TLS-atestilojn, kiu pruvas sian validecon per ĉeno. Eble la ĉeno funkcias senpere, sed kutime oni devas instali la atestilojn. Ni supozas, ke por akcepti kaj sendi vi uzos diversajn provizantojn. Tiam vi bezonas atestilojn de ambaŭ. Malsupre vi devos meti la ĝustajn nomojn anstataŭ la majusklaj nomoj. Eble ankaŭ la prefikso estas alia ĉe via provizanto ekz. post.example.org aŭ simile...
 
@@ -30,6 +30,7 @@ $ openssl s_client -connect pop3.RICEVSERVILO.COM:465 -showcerts > RICEVSERVILO-
 $ openssl s_client -connect smtp.SENDSERVILO.COM:465 -showcerts > SENDSERVILO-smtp.pem
 $ c_rehash .
 ```
+## Agordi `postfix`
 
 Ni nun devas adapti la ĉefan agordon de `postfix` por ke ĝi sciu kiel plusendi retpoŝtojn. Kiel redaktilo vi povas uzi `vim` (`vi`) aŭ `pico, `nano` - depende de viaj preferoj.
 
@@ -61,3 +62,45 @@ vim /etc/postfix/main.cf
 ```
 
 La linioj kun komenca # estas komentoj kaj opcioj, kiujn mi ne devis adapti, sed eble vi bezonos ilin se vi renkontas erarojn kaj devas ludi kun ili.
+
+La uzanton kaj pasvorton de via send-poŝtfako vi metu en la dosieron `relay_user`:
+
+```
+$ cd /etc/postfix
+$ echo smtp.SENDSERVILO.COM UZANTO:PASVORTO > relay_user
+$ chmod 600 relay_user
+$ postmap relay_user
+
+```
+
+Kiam ni forsendas retpoŝton ni volas anstataŭigi iun strangan lokan uzanton per la oficiala retadreso `revo@retavortaro.de`. Tion ni faros tiel:
+
+```
+$ echo "root revo@retavortaro.de" > sender_canonical
+$ echo "revo revo@retavortaro.de" >> sender_canonical
+$ chmod 600 sender_canonical
+$ postmap /etc/postfix/sender_canonical
+```
+
+Post relanĉo de la poŝtservo administranto nun jam povus forsendi releterojn, sed ni volos permesi al posta uzanto `revo` kiun ni uzos kun `fetchmail` la forsendadon. Por simpligi ni simple permesos al ĉiuj lokaj uzantoj forsendadon de retleteroj. Se vi volas limigi tion al nur certaj uzantoj, vi bv. studi la dokumentaron de `postfix` kiel atingi tion :-)
+
+La agordo jam estas preparita en `master.cf`, sed ni devos forkomenti kelkajn liniojn, t.e. vi trovu ilin kaj forigu la antaŭmetitan `#`.
+
+```
+$ vim /etc/postfix/master.cf
+ submission inet n       -       y       -       -       smtpd
+  -o syslog_name=postfix/submission
+  -o smtpd_reject_unlisted_recipient=no
+  -o smtpd_relay_restrictions=permit_mynetworks,reject
+  -o milter_macro_daemon_name=ORIGINATING
+```
+
+Se loke vi volas saluti per SASL, vi bezonos pliaj agordojn, kiun mi ne klarigos tie ĉi. Espereble vi ne bezonos ilin.
+
+Nun ni relanĉos la poŝtservilon:
+
+```
+$ service postfix restart
+$ systemctl daemon-reload
+```
+
