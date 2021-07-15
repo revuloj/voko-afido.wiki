@@ -164,6 +164,19 @@ revo> vim .bashrc
  export FETCHMAILHOME=$HOME/etc
 revo> source .bashrc
 ```
+Se ankoraŭ mankas la dosiero `.profile`ni devos krei ĝin ankaŭ, por kei ĝi apliku `.bashrc` ĉe lanĉo de terminalo.
+
+```
+vim ~/.profile
+  if [ -n "$BASH_VERSION" ]; then
+    # include .bashrc if it exists
+    if [ -f "$HOME/.bashrc" ]; then
+        . "$HOME/.bashrc"
+    fi
+  fi
+  # bloku interterminalan paroladon...
+  mesg n || true
+```
 
 Bone, nun estus tempo por elprovi la poŝtoficejon, t.e. sendi retpoŝton al la riceva fako, preni ĝin per `fetchmail -k` (sen la `-k` ĝi tuj forigas la legitajn leterojn). Se `fetchmail` ne kapablas meti la legitan leteron en la lokan poŝtfakon verŝajne io mankas en la agordo de `postfix`. Krome provu sendi retleteron eksteren, ekz. per la komandlinia poŝtilo `mail`.
 
