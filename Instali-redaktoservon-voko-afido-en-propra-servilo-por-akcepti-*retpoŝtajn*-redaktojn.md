@@ -8,7 +8,7 @@ La malsupraj priskriboj estas por la Linuks-distribuo Ubunto 18.04, sed kun ioma
 
 Komandoj post `$` estu faritaj kiel administranto (root) aŭ per la komando `sudo`. Komandoj post `revo>` estu farataj kiel uzanto `revo`. Linioj post komando `vim` kun spaceto antaŭe donas la enhavon de la redaktata dosiero - ĝi kutime aperu sen komenca spaceto en tiu dosiero. La spaceto servas nur por distingi ĝin de la komandoj.
 
-# Ekipi la poŝtoficeon
+# Ekipi la poŝtoficejon
 
 Ni antaŭ ĉio bezonas la eblecon akcepti poŝton (per `fetchamil`), meti ĝin en la lokan poŝtfakon kaj forsendi respondojn (per `postfix`). Instalado de poŝtoservo estas iom malsimpla afero, sed jen ni kondukas tra la unuopaj paŝoj.
 
