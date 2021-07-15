@@ -204,7 +204,8 @@ revo> cd dict
 revo> git clone git@github.com:revuloj/revo-fonto.git
 ```
 
-Krome por aktualigi dosierojn en revo-fonto sen tajpi pasvorton vi bezonas aŭ ĵetonon (angle: *token*) kun la respektivaj permesoj aŭ SSH-ŝlosilon. Ni uzas la duan eblecon. Vi kreas ordinaran SSH-ŝlosilparon laŭ unu el la multaj instrukcioj en la reto. La publikan parton vi devas instali en Github per ties retpaĝoj kaj la privatan vi deponas loke en dosierujo `~/.ssh/`. Poste ni agordas ĉion por `git`:
+Krome por aktualigi dosierojn en revo-fonto sen tajpi pasvorton vi bezonas aŭ ĵetonon (angle: *token*) kun la respektivaj permesoj aŭ SSH-ŝlosilon (angle: *Deploy key*). Ni uzas la duan eblecon. Vi kreas ordinaran SSH-ŝlosilparon laŭ unu el la multaj instrukcioj en la reto. La publikan parton vi devas instali por la deponejo `revo-fonto` 
+[en Github per ties retpaĝoj](https://github.com/revuloj/revo-fonto/settings/keys) kaj la privatan vi deponas loke en dosierujo `~revo/.ssh/`. Poste ni agordas ĉion por `git`:
 
 ```
 revo> cd ~
