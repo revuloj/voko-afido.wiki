@@ -200,6 +200,7 @@ Ni nun povas instali la redaktoservon. Ni bezonas alkopii la fontojn kaj ni bezo
 revo> git clone https://github.com/revuloj/voko-afido.git
 revo> git clone https://github.com/revuloj/voko-grundo.git
 revo> bin/setup_revo_loke.sh
+revo> ln -s ~/voko-grundo/dtd dict/dtd
 revo> cd dict
 revo> git clone git@github.com:revuloj/revo-fonto.git
 ```
