@@ -164,7 +164,7 @@ revo> vim .bashrc
  export FETCHMAILHOME=$HOME/etc
 revo> source .bashrc
 ```
-Se ankoraŭ mankas la dosiero `.profile`ni devos krei ĝin ankaŭ, por kei ĝi apliku `.bashrc` ĉe lanĉo de terminalo.
+Se ankoraŭ mankas la dosiero `.profile`ni devos krei ĝin ankaŭ, por ke ĝi apliku `.bashrc` ĉe lanĉo de terminalo.
 
 ```
 vim ~/.profile
@@ -182,6 +182,64 @@ Bone, nun estus tempo por elprovi la poŝtoficejon, t.e. sendi retpoŝton al la 
 
 Ni ne detalas tion, vi facile trovos helpon en la reto...
 
+
+
+# Instali la redaktoservon
+
+Unue ni instalu kelkajn pliajn programojn kaj Perlo-modulojn:
+
+```
+$ apt install curl rxp git libjson-perl libtext-csv-perl liblog-dispatch-perl libmime-tools-perl
+```
+
+Ni nun povas instali la redaktoservon. Ni bezonas alkopii la fontojn kaj ni bezonas certan dosierujo-strukturon, vi povas lanĉi la skripton 
+[`bin/setup_revo_loke.sh`](https://github.com/revuloj/voko-afido/blob/master/bin/setup_revo_loke.sh) por krei tiun.
+
+
+```
+revo> git clone https://github.com/revuloj/voko-afido.git
+revo> git clone https://github.com/revuloj/voko-grundo.git
+revo> bin/setup_revo_loke.sh
+revo> cd dict
+revo> git clone git@github.com:revuloj/revo-fonto.git
+```
+
+Krome por aktualigi dosierojn en revo-fonto sen tajpi pasvorton vi bezonas aŭ ĵetonon (angle: *token*) kun la respektivaj permesoj aŭ SSH-ŝlosilon. Ni uzas la duan eblecon. Vi kreas ordinaran SSH-ŝlosilparon laŭ unu el la multaj instrukcioj en la reto. La publikan parton vi devas instali en Github per ties retpaĝoj kaj la privatan vi deponas loke en dosierujo `~/.ssh/`. Poste ni agordas ĉion por `git`:
+
+```
+revo> cd ~
+revo> vim .ssh/config
+  Host github.com
+  Hostname github.com
+  IdentityFile /home/revo/.ssh/id_rsa_revo
+
+revo> vim .gitconfig
+  [user]
+	name = revo
+	email = revo@retavortaro.de
+  [push]
+	default = simple
+```
+
+La redaktoservo uzas liston de redaktantoj, kiun ĝi regule aktualigas el la datumbazo ĉe retavortaro.de tra CGI-skripto. Ĝi estas protektita per uzanto kaj pasvorto, kiun ni deponas en apartaj dosieroj sub `/run/secrets'. Bv. legi la skripton 
+[bin/redaktoservo.sh](https://github.com/revuloj/voko-afido/blob/master/bin/redaktoservo.sh) por kompreni la detalojn.
+
+Se ĉio estas boninstalita nun la redaktoservo jam devus funkcii vokante
+
+```
+revo> cd voko-afido
+revo> bin/redaktoservo.sh
+```
+
+Se ne funkcias, necesos trairi ĉion detale por trovi la problemon. La skripto `bin/redaktoservo.sh` siavice vokas `curl`por ŝargi la redaktantojn, `fetchmail`por legi retpoŝton, `bin/processmail.pl` por trakti la retpoŝtajn redaktojn.
+
+Fine vi povas aŭtomate lanĉi la redaktoservon, ekz-e ĉiun duan horon per `cron`:
+
+```
+revo> crontab -e
+  SHELL=/bin/bash
+  10 */2 * * * source ${HOME}/.bashrc; cd ${HOME}/voko-afido && bin/redaktoservo.sh >/dev/null 2>&1
+```
 
 
 
